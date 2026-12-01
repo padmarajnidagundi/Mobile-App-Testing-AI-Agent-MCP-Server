@@ -24,6 +24,58 @@ The framework is designed to accelerate mobile test authoring, improve test stab
 - Expose mobile testing workflows as MCP tools for integration with AI clients and automation platforms.
 - Standardize team QA workflows with repeatable planning, generation, execution, and healing stages.
 
+## QA Adoption Guide
+
+Adopt the framework in stages so web checks, mobile emulators/simulators, and AI-generated coverage can be introduced independently.
+
+### 1. Define the test target
+
+- **Web:** use a publicly reachable URL or a URL reachable from the CI runner.
+- **Android:** use a web URL or a compiled Android app/package that the Mobilewright environment can launch.
+- **iOS:** use a macOS/Xcode simulator or a supported cloud-device configuration for web and app validation.
+- Record the expected environment, authentication flow, device matrix, target URL, and test data before adding tests.
+
+### 2. Choose the adoption level
+
+| Adoption level | What QA adds | Typical command |
+| --- | --- | --- |
+| Web smoke | Run and review the Playwright example suite | `npm run test:web` |
+| Mobile viewport | Validate responsive Chromium and Safari-style projects | `npm run test:mobile-chrome` / `npm run test:mobile-safari` |
+| Native mobile | Run Mobilewright specs against Android or iOS devices | `npm run test:android` / `npm run test:ios` |
+| AI-assisted authoring | Generate plans/specs and optionally heal failures | `npm run orchestrate:android` / `npm run orchestrate:ios` |
+| Tool integration | Expose workflows to an MCP-capable QA or engineering client | `npm run mcp:start` |
+
+### 3. Add a QA-specific test suite
+
+1. Put maintained plans in `plans/`.
+2. Put Playwright web specs in `tests/` or `tests/generated/`.
+3. Put Mobilewright Android/iOS specs in `tests/` with `-android-` or `-ios-` in the filename, or under `tests/generated/`.
+4. Use the existing test structure for stable locators, setup/cleanup, data isolation, and environment-specific configuration.
+5. Start with critical-path smoke cases, then expand to edge cases, accessibility, performance, and negative flows.
+6. Keep an API key out of source control and review every AI-generated change before promoting it to a maintained suite.
+
+### 4. Integrate into a release process
+
+- Run web and mobile-viewport smoke tests on every pull request.
+- Schedule Android/iOS device coverage by environment or release branch.
+- Upload Playwright reports and healing reports as CI artifacts.
+- Set healer retry limits explicitly with `--retries=<n>` and require human review when healed code changes.
+- Treat AI planning/generation as a starting point: assertions, test data, authentication, and expected behavior must be validated by QA.
+
+### 5. Verify the rollout
+
+```bash
+npm run doctor
+npm run devices
+npm run test:web
+npm run test:mobile-chrome
+npm run test:mobile-safari
+npm run test:android
+npm run test:ios
+```
+
+Use `npm run test:android` and `npm run test:ios` only after the corresponding platform prerequisites are available. The web and mobile-viewport commands do not require an Android or iOS device.
+
 ## Native Development Framework Support Matrix
 
 The automation stack runs against Android and iOS app binaries/devices. In practice, this means support is based on platform runtime behavior rather than only the app framework.
@@ -41,20 +93,23 @@ Notes:
 - This project currently provides platform orchestrators for Android and iOS.
 - Framework support is validated at runtime through the produced Android/iOS app package and testability of UI selectors.
 
-## Quick Setup for Mobile Test Automation (One Command)
-For a fast web-ready setup:
+## Quick Setup
+
+### Web setup
+
+Install the locked dependencies and Chromium:
 
 ```bash
-npm install && npx playwright install chromium
-```
-
-Then run the default web test:
-
-```bash
+npm ci
+npx playwright install --with-deps chromium
 npm run test:web
 ```
 
-Optional environment setup:
+If the repository's lockfile is unavailable or intentionally not used, install with `npm install` instead of `npm ci`.
+
+### Environment configuration
+
+Create a local environment file:
 
 ```bash
 cp .env.example .env
@@ -66,46 +121,128 @@ On Windows PowerShell:
 Copy-Item .env.example .env
 ```
 
-## Dependencies for Mobile Automation and Mobile QA
-### Required
-- Node.js 22.0.0+ (required by the latest direct dependencies)
-- npm 10+
-- Playwright Chromium browser
+The environment variables used or referenced by this repository are:
 
-### Core NPM packages
-- mobilewright ^0.0.70
-- @playwright/test ^1.65.1
-- playwright ^1.65.1
-- @modelcontextprotocol/sdk ^1.32.2
-- zod ^4.6.7
-- openai ^7.59.0
-- dotenv ^18.0.10
-- fs-extra ^11.4.1
-- chalk ^6.0.1
-- axios ^1.21.1
-- cheerio ^1.2.0
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | Only for AI plan, generation, and heal operations | Enables the OpenAI-backed agents; without it, Planner and Generator use static fallbacks and Healer cannot rewrite failing specs |
+| `ANTHROPIC_API_KEY` | Optional; currently not consumed | Reserved in `.env.example` and not an alternative provider until the agent implementation is updated |
+| `ANDROID_HOME` | Android SDK environments | Android SDK location |
+| `JAVA_HOME` | Android toolchains that require it | Java/JDK location |
+| `XCODE_PATH` | Optional on macOS | Custom Xcode installation path |
+| `IOS_DEVICE_NAME` | Optional | Preferred iOS simulator/device name |
+| `IOS_DEVICE_ID` | Optional | Preferred iOS simulator/device identifier |
+| `MOBILE_USE_API_KEY` | Cloud iOS/Android device-provider usage | Authenticates a supported mobile-use.com device session |
+| `MOBILE_USE_ENDPOINT` | Optional cloud-provider override | WebSocket endpoint for mobile-use.com |
+| `TARGET_URL` | Optional | Default target value for external orchestration integrations |
+| `HEALER_MAX_RETRIES` | Optional | Intended retry limit; pass `--retries=<n>` or configure callers explicitly |
+| `DEPLOY_WEBHOOK_URL` | Optional in GitHub Actions | Repository secret used to trigger post-CI deployment |
 
-### Platform prerequisites
-#### Web
-- No additional setup after installing dependencies and Chromium.
+Never commit `.env` or real credentials.
 
-#### Android
-- Android SDK installed
-- ADB available on PATH
-- ANDROID_HOME configured
-- At least one connected Android device or emulator
+## Complete Dependencies
 
-Useful checks:
+### Runtime
+
+| Dependency | Requirement | Use |
+| --- | --- | --- |
+| Node.js | 22.0.0 or newer | Runs agents, MCP server, and orchestration scripts |
+| npm | 10 or newer recommended | Installs and runs package scripts |
+| Git | Recommended | Source control and CI checkout |
+
+### Direct npm dependencies
+
+| Package | Version | Use |
+| --- | --- | --- |
+| `mobilewright` | `^0.0.70` | Android/iOS test runner and mobile automation |
+| `@playwright/test` | `^1.65.1` | Web and browser test runner |
+| `playwright` | `^1.65.1` | Browser automation used by the Planner |
+| `@modelcontextprotocol/sdk` | `^1.32.2` | MCP stdio server |
+| `zod` | `^4.6.7` | MCP tool input schemas |
+| `openai` | `^7.59.0` | OpenAI-backed Planner, Generator, and Healer |
+| `dotenv` | `^18.0.10` | Loads `.env` configuration |
+| `fs-extra` | `^11.4.1` | Extended filesystem utilities |
+| `chalk` | `^6.0.1` | Terminal formatting |
+| `axios` | `^1.21.1` | HTTP integrations |
+| `cheerio` | `^1.2.0` | HTML parsing utilities |
+
+Install the locked dependency set with:
 
 ```bash
+npm ci
+```
+
+### Browser dependencies
+
+Install Chromium for web and Planner operations:
+
+```bash
+npx playwright install --with-deps chromium
+```
+
+Install additional browsers only when running the corresponding Playwright projects:
+
+```bash
+npx playwright install chromium
+npx playwright install firefox
+npx playwright install webkit
+```
+
+The `test:mobile-safari` project uses a Playwright iPhone profile. A full Safari/WebKit environment may require WebKit system libraries; use `--with-deps` on supported Linux CI hosts.
+
+### Android dependencies
+
+Required for local Android automation:
+
+- Android SDK Platform Tools, including `adb`
+- Android SDK and emulator, or a physical Android device
+- `ANDROID_HOME` pointing to the SDK root
+- Java/JDK available as `JAVA_HOME` when required by the Android toolchain
+- USB debugging enabled for physical devices
+- The device or emulator unlocked and authorized for ADB
+- `mobilecli` and `mobilewright` discoverable in the terminal
+
+`mobilecli` is installed as a transitive dependency of `mobilewright`. Verify the tools:
+
+```bash
+npx mobilecli --version
+adb version
+adb devices
 npm run doctor
 npm run devices
 ```
 
-#### iOS
-- macOS host for local iOS automation
-- Xcode + Command Line Tools
-- Booted iOS Simulator (or compatible cloud/mobile device provider)
+### iOS dependencies
+
+Local iOS automation requires:
+
+- macOS
+- Full Xcode installation
+- Xcode Command Line Tools
+- A booted iOS Simulator or a compatible physical-device/cloud setup
+- `mobilecli` and `mobilewright`
+
+Install Command Line Tools and verify simulator availability:
+
+```bash
+xcode-select --install
+xcrun simctl list devices
+xcrun simctl boot "iPhone 16"
+npm run doctor
+npm run devices
+```
+
+`IOS_DEVICE_NAME`, `IOS_DEVICE_ID`, and `XCODE_PATH` are optional environment values. The iOS orchestrator accepts `--device="<device name>"` directly.
+
+Non-macOS hosts do not run local iOS simulators. Use a supported cloud-device provider and configure `MOBILE_USE_API_KEY` when the provider is used.
+
+### MCP client dependency
+
+The MCP server is a Node.js stdio process, not an HTTP server. The client must be able to launch:
+
+```bash
+node mcp/server.js
+```
 
 ## Repository Structure for Mobile Testing Projects
 ```text
