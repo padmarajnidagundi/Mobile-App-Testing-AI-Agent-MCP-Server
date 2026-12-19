@@ -130,7 +130,7 @@ server.registerTool(
     description: 'Run Android or iOS orchestration pipeline (Planner -> Generator -> Healer).',
     inputSchema: {
       platform: z.enum(['android', 'ios']).describe('Mobile platform to orchestrate.'),
-      url: z.string().url().default('https://uselessweb.org/').describe('Target URL to validate.'),
+      url: z.string().url().default('https://indiarealtime.com/').describe('Target URL to validate.'),
       retries: z.number().int().min(1).max(10).default(3).describe('Maximum healer retries in orchestration.'),
       iosDevice: z.string().optional().describe('Optional iOS device name for iOS orchestrator only.'),
     },

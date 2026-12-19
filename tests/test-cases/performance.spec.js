@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — Performance Test Cases (TC-P01 – TC-P03)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Playwright Test (@playwright/test)
  * Coverage: TC-P01, TC-P02, TC-P03
  *
@@ -12,7 +12,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'https://uselessweb.org/';
+const BASE_URL = 'https://indiarealtime.com/';
 
 test.describe('Performance — TC-P01 to TC-P03', () => {
   // ── TC-P01 ──────────────────────────────────────────────────────────────────

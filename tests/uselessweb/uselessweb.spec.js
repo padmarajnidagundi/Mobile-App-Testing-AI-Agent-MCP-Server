@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — Web Test Suite (Playwright)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Playwright Test (@playwright/test)
  * Platform: Desktop / Mobile Web (via Playwright browser contexts)
  *
@@ -13,7 +13,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'https://uselessweb.org/';
+const BASE_URL = 'https://indiarealtime.com/';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Core Functional Tests  (TC-001 – TC-014)
@@ -31,7 +31,7 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
   });
 
   // ── TC-002 ──────────────────────────────────────────────────────────────────
-  test('TC-002 · Random-website button redirects away from uselessweb.org', async ({ page, context }) => {
+  test('TC-002 · Random-website button redirects away from indiarealtime.com', async ({ page, context }) => {
       // Capture any new tab that might open
       let newPageOpened = null;
       context.once('page', p => { newPageOpened = p; });
@@ -47,14 +47,14 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
 
       if (newPageOpened) {
         await newPageOpened.waitForLoadState('domcontentloaded').catch(() => {});
-        expect(newPageOpened.url()).not.toContain('uselessweb.org');
+        expect(newPageOpened.url()).not.toContain('indiarealtime.com');
         await newPageOpened.close();
       } else {
         // Same-tab: either navigated away or site handles via iframe/popup
         const currentUrl = page.url();
-        if (!currentUrl.includes('uselessweb.org')) {
+        if (!currentUrl.includes('indiarealtime.com')) {
           // Navigated to external site — pass
-          expect(currentUrl).not.toContain('uselessweb.org');
+          expect(currentUrl).not.toContain('indiarealtime.com');
         } else {
           // Still on same site — verify no JS crash occurred (valid behaviour)
           const jsErrors = [];
@@ -77,12 +77,12 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
 
       if (newPageOpened) {
         await newPageOpened.waitForLoadState('domcontentloaded').catch(() => {});
-        expect(newPageOpened.url()).not.toContain('uselessweb.org');
+        expect(newPageOpened.url()).not.toContain('indiarealtime.com');
         await newPageOpened.close();
       } else {
         const currentUrl = page.url();
-        if (!currentUrl.includes('uselessweb.org')) {
-          expect(currentUrl).not.toContain('uselessweb.org');
+        if (!currentUrl.includes('indiarealtime.com')) {
+          expect(currentUrl).not.toContain('indiarealtime.com');
         } else {
           // Still on same site — no JS errors is acceptable behaviour
           const jsErrors = [];
@@ -204,13 +204,13 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
   // ── TC-013 ──────────────────────────────────────────────────────────────────
   test('TC-013 · Website card external link opens a different domain', async ({ page, context }) => {
     const externalLink = page.locator('a[href^="http"]')
-      .filter({ hasNOT: page.locator('[href*="uselessweb.org"]') })
+      .filter({ hasNOT: page.locator('[href*="indiarealtime.com"]') })
       .first();
 
     await externalLink.scrollIntoViewIfNeeded();
     const href = await externalLink.getAttribute('href');
     expect(href).toBeTruthy();
-    expect(href).not.toContain('uselessweb.org');
+    expect(href).not.toContain('indiarealtime.com');
   });
 
   // ── TC-014 ──────────────────────────────────────────────────────────────────
@@ -243,7 +243,7 @@ test.describe('Edge Cases — TC-E01 to TC-E06', () => {
     for (let i = 0; i < 5; i++) {
       await cta.click({ timeout: 3_000 }).catch(() => {});
       await page.waitForTimeout(300);
-      if (!page.url().includes('uselessweb.org')) {
+      if (!page.url().includes('indiarealtime.com')) {
         await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
       }
     }

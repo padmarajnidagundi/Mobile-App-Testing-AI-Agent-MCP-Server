@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — iOS Mobile Test Suite (Mobilewright)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Mobilewright (@mobilewright/test)
  * Platform: iOS simulator or real device
  *
@@ -17,7 +17,7 @@
 // @ts-check
 const { test, expect } = require('@mobilewright/test');
 
-const TARGET_URL = 'https://uselessweb.org/';
+const TARGET_URL = 'https://indiarealtime.com/';
 
 test.use({ platform: 'ios' });
 

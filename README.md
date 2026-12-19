@@ -313,7 +313,7 @@ npm run agent:planner:ios
 Direct CLI example:
 
 ```bash
-node agents/planner.js --url=https://uselessweb.org/ --platform=web --out=plans/
+node agents/planner.js --url=https://indiarealtime.com/ --platform=web --out=plans/
 ```
 
 #### Generator
@@ -349,7 +349,7 @@ Use this flow when you want to create tests for a new target URL in your mobile 
 1. Generate an Android test plan:
 
 ```bash
-node agents/planner.js --url=https://uselessweb.org --platform=android --out=plans/
+node agents/planner.js --url=https://indiarealtime.com/ --platform=android --out=plans/
 ```
 
 2. Generate Android tests from the plan:
@@ -374,7 +374,7 @@ node agents/healer.js --spec=tests/generated/example-com-android-test-plan.test.
 1. Generate an iOS test plan:
 
 ```bash
-node agents/planner.js --url=https://uselessweb.org --platform=ios --out=plans/
+node agents/planner.js --url=https://indiarealtime.com/ --platform=ios --out=plans/
 ```
 
 2. Generate iOS tests from the plan:
@@ -397,8 +397,8 @@ node agents/healer.js --spec=tests/generated/example-com-ios-test-plan.test.js -
 
 #### Optional: use orchestrators instead of running each step manually
 ```bash
-npm run orchestrate:android -- --url=https://uselessweb.org --retries=3
-npm run orchestrate:ios -- --url=https://uselessweb.org --retries=3
+npm run orchestrate:android -- --url=https://indiarealtime.com/ --retries=3
+npm run orchestrate:ios -- --url=https://indiarealtime.com/ --retries=3
 ```
 
 ### 6. Run orchestration pipelines for mobile automation

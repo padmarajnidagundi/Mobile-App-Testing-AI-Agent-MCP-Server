@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — Core Functional Test Cases (TC-001 – TC-014)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Playwright Test (@playwright/test)
  * Coverage: TC-001, TC-002, TC-003, TC-004, TC-005, TC-006, TC-007,
  *           TC-008, TC-009, TC-010, TC-011, TC-012, TC-013, TC-014
@@ -13,7 +13,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'https://uselessweb.org/';
+const BASE_URL = 'https://indiarealtime.com/';
 
 test.describe('Core Functional — TC-001 to TC-014', () => {
   test.beforeEach(async ({ page }) => {
@@ -24,7 +24,7 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
   // ── TC-001 ──────────────────────────────────────────────────────────────────
   // Priority: High
   // Pre-conditions: Network available, browser open
-  // Steps: 1. Navigate to https://uselessweb.org/ 2. Wait for DOM content loaded
+  // Steps: 1. Navigate to https://indiarealtime.com/ 2. Wait for DOM content loaded
   // Expected: HTTP 200; page title contains "Useless Web"; main heading visible
   test('TC-001 · Page loads successfully with correct title', async ({ page }) => {
     await expect(page).toHaveTitle(/useless web/i);
@@ -35,8 +35,8 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
   // Priority: High
   // Pre-conditions: Page fully loaded
   // Steps: 1. Locate "🎲 Take me somewhere useless" button 2. Click/tap it 3. Wait up to 10s
-  // Expected: Browser navigates away from uselessweb.org to a different domain
-  test('TC-002 · Random-website button navigates away from uselessweb.org', async ({ page, context }) => {
+  // Expected: Browser navigates away from indiarealtime.com to a different domain
+  test('TC-002 · Random-website button navigates away from indiarealtime.com', async ({ page, context }) => {
     let newPageOpened = null;
     context.once('page', p => { newPageOpened = p; });
 
@@ -46,12 +46,12 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
 
     if (newPageOpened) {
       await newPageOpened.waitForLoadState('domcontentloaded').catch(() => {});
-      expect(newPageOpened.url()).not.toContain('uselessweb.org');
+      expect(newPageOpened.url()).not.toContain('indiarealtime.com');
       await newPageOpened.close();
     } else {
       const currentUrl = page.url();
-      if (!currentUrl.includes('uselessweb.org')) {
-        expect(currentUrl).not.toContain('uselessweb.org');
+      if (!currentUrl.includes('indiarealtime.com')) {
+        expect(currentUrl).not.toContain('indiarealtime.com');
       } else {
         const jsErrors = [];
         page.on('pageerror', e => jsErrors.push(e.message));
@@ -210,17 +210,17 @@ test.describe('Core Functional — TC-001 to TC-014', () => {
   // Priority: Medium
   // Pre-conditions: Home page loaded with trending cards
   // Steps: 1. Click external link (🌐) on first trending card 2. Wait for new page/tab
-  // Expected: External useless website opens; URL differs from uselessweb.org
+  // Expected: External useless website opens; URL differs from indiarealtime.com
   test('TC-013 · Website card external link points to a different domain', async ({ page }) => {
     const href = await page.$$eval(
       'a[href^="http"]',
       anchors => {
-        const ext = anchors.find(a => !a.href.includes('uselessweb.org'));
+        const ext = anchors.find(a => !a.href.includes('indiarealtime.com'));
         return ext ? ext.href : null;
       }
     );
     expect(href).toBeTruthy();
-    expect(href).not.toContain('uselessweb.org');
+    expect(href).not.toContain('indiarealtime.com');
   });
 
   // ── TC-014 ──────────────────────────────────────────────────────────────────

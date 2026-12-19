@@ -104,7 +104,7 @@ function staticWebSpec(planPath) {
 
 import { test, expect } from '@playwright/test';
 
-const BASE_URL = 'https://uselessweb.org/';
+const BASE_URL = 'https://indiarealtime.com/';
 
 test.describe('TC-001 to TC-012 · UselessWeb.org – Core Scenarios', () => {
   test.beforeEach(async ({ page }) => {
@@ -327,7 +327,7 @@ function staticAndroidSpec(planPath) {
 
 import { test, expect } from '@mobilewright/test';
 
-const TARGET_URL = 'https://uselessweb.org/';
+const TARGET_URL = 'https://indiarealtime.com/';
 
 test.use({ platform: 'android' });
 
@@ -384,7 +384,7 @@ function staticIOSSpec(planPath) {
 
 import { test, expect } from '@mobilewright/test';
 
-const TARGET_URL = 'https://uselessweb.org/';
+const TARGET_URL = 'https://indiarealtime.com/';
 
 test.use({ platform: 'ios' });
 

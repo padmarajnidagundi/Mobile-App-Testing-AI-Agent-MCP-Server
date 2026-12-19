@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — Android Mobile Test Suite (Mobilewright)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Mobilewright (@mobilewright/test)
  * Platform: Android device / emulator
  *
@@ -17,7 +17,7 @@
 // @ts-check
 const { test, expect } = require('@mobilewright/test');
 
-const TARGET_URL = 'https://uselessweb.org/';
+const TARGET_URL = 'https://indiarealtime.com/';
 
 test.use({ platform: 'android' });
 

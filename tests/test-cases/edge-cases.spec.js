@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — Edge Case Test Cases (TC-E01 – TC-E06)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Playwright Test (@playwright/test)
  * Coverage: TC-E01, TC-E02, TC-E03, TC-E04, TC-E05, TC-E06
  *
@@ -12,7 +12,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'https://uselessweb.org/';
+const BASE_URL = 'https://indiarealtime.com/';
 
 test.describe('Edge Cases — TC-E01 to TC-E06', () => {
   test.beforeEach(async ({ page }) => {
@@ -32,7 +32,7 @@ test.describe('Edge Cases — TC-E01 to TC-E06', () => {
     for (let i = 0; i < 5; i++) {
       await cta.click({ timeout: 3_000 }).catch(() => {});
       await page.waitForTimeout(300);
-      if (!page.url().includes('uselessweb.org')) {
+      if (!page.url().includes('indiarealtime.com')) {
         await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
       }
     }
