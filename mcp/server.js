@@ -39,7 +39,7 @@ function textResult(payload) {
 
 const server = new McpServer({
   name: 'mobile-testing-ai-agent-mcp-server',
-  version: '1.0.0',
+  version: '2027.1.0',
 });
 
 server.registerTool(
@@ -54,7 +54,7 @@ server.registerTool(
     const payload = {
       status: 'ok',
       server: 'mobile-testing-ai-agent-mcp-server',
-      version: '1.0.0',
+      version: '2027.1.0',
       node: process.version,
       timestamp: new Date().toISOString(),
     };

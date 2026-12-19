@@ -7,7 +7,7 @@
  *
  * Prerequisites (macOS):
  *   - Xcode installed with Command Line Tools
- *   - iOS Simulator booted: xcrun simctl boot "iPhone 16"
+ *   - iOS Simulator booted: xcrun simctl boot "iPhone 18"
  *   - mobilecli running (auto-started by Mobilewright)
  *
  * Run:

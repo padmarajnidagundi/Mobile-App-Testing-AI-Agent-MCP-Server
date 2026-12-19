@@ -1,5 +1,10 @@
 # Mobile Testing and Mobile Automation AI Agent MCP Server
 
+**Release: 2027.1.0** · 2027-ready mobile QA framework
+
+This release is prepared for 2027 workflows with current Node.js and Playwright
+commands, Android/iOS orchestration, and stable MCP integration guidance.
+
 ## Native mobile app testing for iOS & Android Real Devices
 
 Mobile testing, mobile automation, mobile QA, and mobile test automation framework powered by AI agents and MCP tooling.
@@ -227,7 +232,7 @@ Install Command Line Tools and verify simulator availability:
 ```bash
 xcode-select --install
 xcrun simctl list devices
-xcrun simctl boot "iPhone 16"
+xcrun simctl boot "iPhone 18"
 npm run doctor
 npm run devices
 ```
