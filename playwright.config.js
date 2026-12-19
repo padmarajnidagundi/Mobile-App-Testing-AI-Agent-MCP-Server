@@ -19,7 +19,7 @@ module.exports = defineConfig({
   ],
 
   use: {
-    baseURL:       'https://uselessweb.org/',
+    baseURL:       'https://indiarealtime.com/',
     headless:      true,
     screenshot:    'only-on-failure',
     video:         'retain-on-failure',

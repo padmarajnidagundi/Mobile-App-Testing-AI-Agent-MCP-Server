@@ -6,9 +6,9 @@
  * Markdown test-plan file that the Generator agent will later consume.
  *
  * Usage:
- *   node agents/planner.js --url https://uselessweb.org/ [--out plans/]
- *   node agents/planner.js --url https://uselessweb.org/ --platform android
- *   node agents/planner.js --url https://uselessweb.org/ --platform ios
+ *   node agents/planner.js --url https://indiarealtime.com/ [--out plans/]
+ *   node agents/planner.js --url https://indiarealtime.com/ --platform android
+ *   node agents/planner.js --url https://indiarealtime.com/ --platform ios
  */
 
 'use strict';
@@ -29,7 +29,7 @@ const args = Object.fromEntries(
     .map(([k, ...v]) => [k, v.join('=') || true])
 );
 
-const TARGET_URL = args.url  || 'https://uselessweb.org/';
+const TARGET_URL = args.url  || 'https://indiarealtime.com/';
 const PLATFORM   = args.platform || 'web';  // web | android | ios
 const OUT_DIR    = args.out  || path.join(__dirname, '..', 'plans');
 

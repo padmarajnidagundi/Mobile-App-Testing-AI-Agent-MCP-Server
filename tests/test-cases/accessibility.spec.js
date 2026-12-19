@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — Accessibility Test Cases (TC-A01 – TC-A05)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Playwright Test (@playwright/test)
  * Coverage: TC-A01, TC-A02, TC-A03, TC-A04, TC-A05
  * Standard: WCAG 2.1 AA
@@ -13,7 +13,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'https://uselessweb.org/';
+const BASE_URL = 'https://indiarealtime.com/';
 
 test.describe('Accessibility — TC-A01 to TC-A05', () => {
   test.beforeEach(async ({ page }) => {

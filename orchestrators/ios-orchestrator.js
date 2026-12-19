@@ -9,7 +9,7 @@
  *
  * Usage:
  *   node orchestrators/ios-orchestrator.js
- *   node orchestrators/ios-orchestrator.js --url https://uselessweb.org/ --retries 3
+ *   node orchestrators/ios-orchestrator.js --url https://indiarealtime.com/ --retries 3
  *   node orchestrators/ios-orchestrator.js --device "iPhone 18 Pro"
  *
  * Environment:
@@ -37,7 +37,7 @@ const args = Object.fromEntries(
     .map(([k, ...v]) => [k, v.join('=') || true])
 );
 
-const TARGET_URL   = args.url    || 'https://uselessweb.org/';
+const TARGET_URL   = args.url    || 'https://indiarealtime.com/';
 const MAX_RETRIES  = args.retries || '3';
 const DEVICE_NAME  = args.device  || 'iPhone 18';
 const ROOT         = path.join(__dirname, '..');

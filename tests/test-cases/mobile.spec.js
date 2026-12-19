@@ -1,7 +1,7 @@
 /**
  * UselessWeb.org — Mobile Viewport Test Cases (TC-M01 – TC-M05)
  * ─────────────────────────────────────────────────────────────────────────────
- * Target  : https://uselessweb.org/
+ * Target  : https://indiarealtime.com/
  * Runner  : Playwright Test (@playwright/test)
  * Coverage: TC-M01, TC-M02, TC-M03, TC-M04, TC-M05
  *
@@ -12,7 +12,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'https://uselessweb.org/';
+const BASE_URL = 'https://indiarealtime.com/';
 
 test.describe('Mobile Viewport — TC-M01 to TC-M05', () => {
   // ── TC-M01 ──────────────────────────────────────────────────────────────────
