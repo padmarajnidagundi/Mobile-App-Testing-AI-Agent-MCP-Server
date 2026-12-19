@@ -10,7 +10,7 @@
  * Usage:
  *   node orchestrators/ios-orchestrator.js
  *   node orchestrators/ios-orchestrator.js --url https://uselessweb.org/ --retries 3
- *   node orchestrators/ios-orchestrator.js --device "iPhone 16 Pro"
+ *   node orchestrators/ios-orchestrator.js --device "iPhone 18 Pro"
  *
  * Environment:
  *   OPENAI_API_KEY   — required for AI-powered plan + heal steps
@@ -39,7 +39,7 @@ const args = Object.fromEntries(
 
 const TARGET_URL   = args.url    || 'https://uselessweb.org/';
 const MAX_RETRIES  = args.retries || '3';
-const DEVICE_NAME  = args.device  || 'iPhone 16';
+const DEVICE_NAME  = args.device  || 'iPhone 18';
 const ROOT         = path.join(__dirname, '..');
 const IS_MACOS     = process.platform === 'darwin';
 

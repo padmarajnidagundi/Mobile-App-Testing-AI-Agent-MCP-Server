@@ -39,7 +39,7 @@ module.exports = defineConfig({
       name: 'ios',
       platform: 'ios',
       testMatch: ['**/*ios*.test.js', '**/generated/*-ios-*.test.js'],
-      // deviceName: /iPhone 16/,
+      // deviceName: /iPhone 18/,
     },
   ],
 });

@@ -1,6 +1,6 @@
 {
   "name": "mobile-app-testing-ai-agent-mcp-server",
-  "version": "1.0.0",
+  "version": "2027.1.0",
   "description": "AI-powered mobile & web test automation with Playwright + Mobilewright — Planner, Generator, and Healer agents with Android/iOS orchestration",
   "main": "index.js",
   "scripts": {
