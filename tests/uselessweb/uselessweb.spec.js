@@ -1,5 +1,5 @@
 /**
- * UselessWeb.org — Web Test Suite (Playwright)
+ * IndiaRealTime.com — Web Test Suite (Playwright)
  * ─────────────────────────────────────────────────────────────────────────────
  * Target  : https://indiarealtime.com/
  * Runner  : Playwright Test (@playwright/test)
@@ -14,6 +14,12 @@
 const { test, expect } = require('@playwright/test');
 
 const BASE_URL = 'https://indiarealtime.com/';
+const TITLE    = /india real time/i;
+
+// The page shows live data, so tests check structure and behaviour, never exact values.
+const searchCta   = page => page.locator('#irHeroSearchBtn');
+const searchInput = page => page.locator('#irSearchIn');
+const suggestions = page => page.locator('#irSugg li');
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Core Functional Tests  (TC-001 – TC-014)
@@ -21,208 +27,95 @@ const BASE_URL = 'https://indiarealtime.com/';
 test.describe('Core Functional — TC-001 to TC-014', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-    await page.waitForLoadState('networkidle').catch(() => {/* timeout ok */});
   });
 
-  // ── TC-001 ──────────────────────────────────────────────────────────────────
-  test('TC-001 · Page loads successfully with correct title', async ({ page }) => {
-    await expect(page).toHaveTitle(/useless web/i);
-    await expect(page.getByRole('heading', { name: /useless web/i }).first()).toBeVisible();
+  test('TC-001 · Page loads successfully with correct title and heading', async ({ page }) => {
+    await expect(page).toHaveTitle(TITLE);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/aqi, weather, gold and fuel/i);
   });
 
-  // ── TC-002 ──────────────────────────────────────────────────────────────────
-  test('TC-002 · Random-website button redirects away from indiarealtime.com', async ({ page, context }) => {
-      // Capture any new tab that might open
-      let newPageOpened = null;
-      context.once('page', p => { newPageOpened = p; });
-
-      await page.getByText(/take me somewhere useless/i).first().click();
-      await page.waitForTimeout(3000);
-
-        // Button has CSS animation — use aria-label and force:true to bypass stability check
-        const ctaBtn = page.locator('#random-site-btn, [aria-label*="random useless"], [aria-label*="somewhere useless"]').first()
-          .or(page.getByText(/take me somewhere useless/i).first());
-        await ctaBtn.click({ force: true, timeout: 15_000 });
-        await page.waitForTimeout(3000);
-
-      if (newPageOpened) {
-        await newPageOpened.waitForLoadState('domcontentloaded').catch(() => {});
-        expect(newPageOpened.url()).not.toContain('indiarealtime.com');
-        await newPageOpened.close();
-      } else {
-        // Same-tab: either navigated away or site handles via iframe/popup
-        const currentUrl = page.url();
-        if (!currentUrl.includes('indiarealtime.com')) {
-          // Navigated to external site — pass
-          expect(currentUrl).not.toContain('indiarealtime.com');
-        } else {
-          // Still on same site — verify no JS crash occurred (valid behaviour)
-          const jsErrors = [];
-          page.on('pageerror', e => jsErrors.push(e.message));
-          await page.waitForTimeout(2000);
-          expect(jsErrors.filter(e => !e.includes('ResizeObserver'))).toHaveLength(0);
-        }
-      }
-  });
-    // ── TC-002 ──────────────────────────────────────────────────────────────────
-    test('TC-002 · Random-website button navigates away or opens external site', async ({ page, context }) => {
-      // Capture any new tab that might open
-      let newPageOpened = null;
-      context.once('page', p => { newPageOpened = p; });
-
-      // Button has CSS animation — use force:true to bypass stability check
-      const ctaBtn = page.locator('#random-site-btn').first();
-      await ctaBtn.click({ force: true, timeout: 15_000 });
-      await page.waitForTimeout(3000);
-
-      if (newPageOpened) {
-        await newPageOpened.waitForLoadState('domcontentloaded').catch(() => {});
-        expect(newPageOpened.url()).not.toContain('indiarealtime.com');
-        await newPageOpened.close();
-      } else {
-        const currentUrl = page.url();
-        if (!currentUrl.includes('indiarealtime.com')) {
-          expect(currentUrl).not.toContain('indiarealtime.com');
-        } else {
-          // Still on same site — no JS errors is acceptable behaviour
-          const jsErrors = [];
-          page.on('pageerror', e => jsErrors.push(e.message));
-          await page.waitForTimeout(2000);
-          expect(jsErrors.filter(e => !e.includes('ResizeObserver'))).toHaveLength(0);
-        }
-      }
-    });
-
-  // ── TC-003 ──────────────────────────────────────────────────────────────────
-  test('TC-003 · Navigation links — Browse, Sign Up, Leaderboard — are visible', async ({ page }) => {
-    await expect(page.getByRole('link', { name: /browse/i }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: /sign up/i }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: /leaderboard/i }).first()).toBeVisible();
+  test('TC-002 · "Search your city" button focuses the search box', async ({ page }) => {
+    await searchCta(page).click();
+    await expect(searchInput(page)).toBeFocused();
   });
 
-  // ── TC-004 ──────────────────────────────────────────────────────────────────
-  test('TC-004 · Browse page loads at /websites/', async ({ page }) => {
-    await page.getByRole('link', { name: /browse/i }).first().click();
-    await page.waitForURL(/websites/, { timeout: 10_000 });
-    await expect(page).toHaveURL(/websites/);
-  });
-
-  // ── TC-005 ──────────────────────────────────────────────────────────────────
-  test('TC-005 · Sign-Up link navigates to /signup/', async ({ page }) => {
-    await page.getByRole('link', { name: /sign up/i }).first().click();
-    await page.waitForURL(/signup/, { timeout: 10_000 });
-    await expect(page).toHaveURL(/signup/);
-  });
-
-  // ── TC-006 ──────────────────────────────────────────────────────────────────
-  test('TC-006 · Trending This Week section has ≥ 3 cards', async ({ page }) => {
-    const heading = page.getByText(/trending this week/i).first();
-    await heading.scrollIntoViewIfNeeded();
-    await expect(heading).toBeVisible();
-
-    // Cards anywhere below the trending heading
-    const cards = page.locator('article, [class*="card"], [class*="site"], li')
-      .filter({ hasText: /upvote/i });
-    const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(3);
-  });
-
-  // ── TC-007 ──────────────────────────────────────────────────────────────────
-  test('TC-007 · Latest Submissions section has ≥ 3 cards', async ({ page }) => {
-    await page.getByText(/latest submissions/i).first().scrollIntoViewIfNeeded();
-    await expect(page.getByText(/latest submissions/i).first()).toBeVisible();
-
-    const cards = page.locator('article, [class*="card"], li').filter({ hasText: /upvote/i });
-    const count = await cards.count();
-    expect(count).toBeGreaterThanOrEqual(3);
-  });
-
-  // ── TC-008 ──────────────────────────────────────────────────────────────────
-  test('TC-008 · Upvote button is interactive (responds on click)', async ({ page }) => {
-    const upvoteBtn = page.getByText(/upvote/i).first();
-    await upvoteBtn.scrollIntoViewIfNeeded();
-    await expect(upvoteBtn).toBeVisible();
-
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-
-    await upvoteBtn.click({ timeout: 5_000 });
-
-    // Either a login prompt appears OR the vote count changes — no JS crash
-    await page.waitForTimeout(1500);
-    const jsErrors = errors.filter(e => !e.includes('ResizeObserver'));
-    expect(jsErrors).toHaveLength(0);
-  });
-
-  // ── TC-009 ──────────────────────────────────────────────────────────────────
-  test('TC-009 · FAQ section contains ≥ 4 question items', async ({ page }) => {
-    const faqHeading = page.getByText(/frequently asked questions|faq/i).first();
-    await faqHeading.scrollIntoViewIfNeeded();
-    await expect(faqHeading).toBeVisible();
-
-    const questions = page.locator('h3, h4, summary, dt, [class*="faq"] *')
-      .filter({ hasText: /what|how|are these|can i|makes/i });
-    const count = await questions.count();
-    expect(count).toBeGreaterThanOrEqual(4);
-  });
-
-  // ── TC-010 ──────────────────────────────────────────────────────────────────
-  test('TC-010 · Stats counters (Websites, Members, Votes) show non-zero numbers', async ({ page }) => {
-    const websitesStat = page.getByText(/websites submitted/i).first();
-    await websitesStat.scrollIntoViewIfNeeded();
-    await expect(websitesStat).toBeVisible();
-
-    // Verify at least 2 of the 3 counter labels are rendered
-    const statTexts = ['websites submitted', 'community members', 'total votes'];
-    for (const label of statTexts) {
-      const el = page.getByText(new RegExp(label, 'i')).first();
-      await expect(el).toBeVisible();
+  test('TC-003 · Hero links — Weather, Air quality, Finance, Culture — are visible', async ({ page }) => {
+    const badges = page.locator('.hero-badges');
+    for (const name of [/weather/i, /air quality/i, /finance/i, /culture/i]) {
+      await expect(badges.getByRole('link', { name })).toBeVisible();
     }
   });
 
-  // ── TC-011 ──────────────────────────────────────────────────────────────────
+  test('TC-004 · Weather page loads at /weather/', async ({ page }) => {
+    await page.locator('.hero-badges').getByRole('link', { name: /weather/i }).click();
+    await expect(page).toHaveURL(/\/weather\/$/);
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+  });
+
+  test('TC-005 · Searching for a city and picking it opens the city page', async ({ page }) => {
+    await searchInput(page).fill('Pune');
+    await suggestions(page).filter({ hasText: 'Pune' }).first().click();
+    await expect(page).toHaveURL(/\/maharashtra\/pune\/$/);
+  });
+
+  test('TC-006 · Trending Now section has ≥ 3 cards with content', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: /trending now/i })).toBeVisible();
+    const cards = page.locator('.trend a.tcell');
+    expect(await cards.count()).toBeGreaterThanOrEqual(3);
+    await expect(cards.first()).toHaveText(/\S/);
+  });
+
+  test('TC-007 · Popular cities row links to ≥ 5 city pages', async ({ page }) => {
+    const cities = page.locator('.popular-row a');
+    expect(await cities.count()).toBeGreaterThanOrEqual(5);
+    await expect(cities.filter({ hasText: 'Delhi' })).toHaveAttribute('href', /\/delhi\/delhi\/$/);
+  });
+
+  test('TC-008 · Menu button opens the menu', async ({ page }) => {
+    const item = page.locator('#irMenuDrop').getByRole('link', { name: /browse india/i });
+    await expect(item).toBeHidden();
+    await page.locator('#irMenuBtn').click();
+    await expect(item).toBeVisible();
+  });
+
+  test('TC-009 · FAQ has ≥ 4 questions and an answer expands on click', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: /frequently asked questions/i })).toBeVisible();
+    const items = page.locator('.ir-faq-list details');
+    expect(await items.count()).toBeGreaterThanOrEqual(4);
+
+    const answer = items.first().locator('p').first();
+    await expect(answer).toBeHidden();
+    await items.first().locator('summary').click();
+    await expect(answer).toBeVisible();
+  });
+
+  test('TC-010 · Fuel and gold cards show a rupee price', async ({ page }) => {
+    for (const path of ['fuel-price', 'gold-price']) {
+      const card = page.locator(`.trend a.tcell[href*="/${path}/"]`).first();
+      await expect(card).toContainText(/₹\s?[1-9][\d,.]*/);
+    }
+  });
+
   test('TC-011 · Footer contains ≥ 2 social media links', async ({ page }) => {
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(500);
-
-    const socialLinks = page.locator(
-      'a[href*="twitter.com"], a[href*="x.com"], a[href*="reddit.com"],' +
-      'a[href*="instagram.com"], a[href*="tiktok.com"], a[href*="threads.com"],' +
-      'a[href*="pinterest.com"]'
-    );
-    const count = await socialLinks.count();
-    expect(count).toBeGreaterThanOrEqual(2);
+    const social = page.locator('footer .foot-social a[href^="https://"]');
+    expect(await social.count()).toBeGreaterThanOrEqual(2);
+    await expect(social.first()).toBeVisible();
   });
 
-  // ── TC-012 ──────────────────────────────────────────────────────────────────
-  test('TC-012 · Leaderboard page loads at /leaderboard/', async ({ page }) => {
-    await page.getByRole('link', { name: /leaderboard/i }).first().click();
-    await page.waitForURL(/leaderboard/, { timeout: 10_000 });
-    await expect(page).toHaveURL(/leaderboard/);
+  test('TC-012 · Air quality page loads at /air-quality/', async ({ page }) => {
+    await page.locator('.hero-badges').getByRole('link', { name: /air quality/i }).click();
+    await expect(page).toHaveURL(/\/air-quality\/$/);
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   });
 
-  // ── TC-013 ──────────────────────────────────────────────────────────────────
-  test('TC-013 · Website card external link opens a different domain', async ({ page, context }) => {
-    const externalLink = page.locator('a[href^="http"]')
-      .filter({ hasNOT: page.locator('[href*="indiarealtime.com"]') })
-      .first();
-
-    await externalLink.scrollIntoViewIfNeeded();
-    const href = await externalLink.getAttribute('href');
-    expect(href).toBeTruthy();
-    expect(href).not.toContain('indiarealtime.com');
+  test('TC-013 · State picker lists all 36 states and union territories', async ({ page }) => {
+    const options = page.getByLabel('Choose a state').locator('option[value]:not([value=""])');
+    await expect(options).toHaveCount(36);
   });
 
-  // ── TC-014 ──────────────────────────────────────────────────────────────────
-  test('TC-014 · How It Works section is visible', async ({ page }) => {
-    const howSection = page.getByText(/how it works/i).first();
-    await howSection.scrollIntoViewIfNeeded();
-    await expect(howSection).toBeVisible();
-
-    // At least 2 of the 4 step labels
-    for (const label of ['Browse', 'Discover']) {
-      await expect(page.getByText(label).first()).toBeVisible();
-    }
+  test('TC-014 · How It Works section shows its 4 steps', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: /how it works/i })).toBeVisible();
+    await expect(page.locator('.hiw-step')).toHaveCount(4);
   });
 });
 
@@ -234,37 +127,33 @@ test.describe('Edge Cases — TC-E01 to TC-E06', () => {
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
   });
 
-  // ── TC-E01 ──────────────────────────────────────────────────────────────────
   test('TC-E01 · Rapid CTA clicks (5×) produce no JS errors', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-
-    const cta = page.getByText(/take me somewhere useless/i).first();
-    for (let i = 0; i < 5; i++) {
-      await cta.click({ timeout: 3_000 }).catch(() => {});
-      await page.waitForTimeout(300);
-      if (!page.url().includes('indiarealtime.com')) {
-        await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-      }
-    }
-    const critical = errors.filter(e => !e.includes('ResizeObserver') && !e.includes('Non-Error'));
-    expect(critical).toHaveLength(0);
+    for (let i = 0; i < 5; i++) await searchCta(page).click();
+    await expect(searchInput(page)).toBeFocused();
+    // The embedded Google News script reports its own network failures; those are not site errors.
+    expect(errors.filter(e => !/ResizeObserver|news\.google\.com/.test(e))).toEqual([]);
   });
 
-  // ── TC-E02 ──────────────────────────────────────────────────────────────────
-  test('TC-E02 · CTA visible above fold on slow-3G viewport (768px)', async ({ browser }) => {
-    const ctx  = await browser.newContext({ viewport: { width: 768, height: 1024 } });
-    const page = await ctx.newPage();
-    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-    await expect(page.getByText(/take me somewhere useless/i).first()).toBeVisible({ timeout: 30_000 });
-    await ctx.close();
+  test('TC-E02 · CTA visible above the fold on a tablet viewport (768px)', async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect(searchCta(page)).toBeInViewport();
   });
 
-  // ── TC-E05 ──────────────────────────────────────────────────────────────────
+  test('TC-E03 · Search with no match shows no suggestions and stays on the page', async ({ page }) => {
+    // Get real suggestions first, so an empty list means "no match" and not "not loaded yet".
+    await searchInput(page).fill('Pune');
+    await expect(suggestions(page).first()).toBeVisible();
+    await searchInput(page).fill('zzzzqqq');
+    await expect(suggestions(page).first()).toBeHidden();
+    await expect(page).toHaveURL(BASE_URL);
+  });
+
   test('TC-E05 · Hard-refresh retains correct page content', async ({ page }) => {
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page.getByText(/take me somewhere useless/i).first()).toBeVisible();
-    await expect(page).toHaveTitle(/useless web/i);
+    await expect(searchCta(page)).toBeVisible();
+    await expect(page).toHaveTitle(TITLE);
   });
 
   // ── TC-E06 ──────────────────────────────────────────────────────────────────
@@ -297,12 +186,9 @@ test.describe('Accessibility — TC-A01 to TC-A04', () => {
     expect(focused).toMatch(/^(A|BUTTON):/);
   });
 
-  // ── TC-A02 ──────────────────────────────────────────────────────────────────
-  test('TC-A02 · CTA button has non-empty accessible text', async ({ page }) => {
-    const btn = page.getByText(/take me somewhere useless/i).first();
-    await expect(btn).toBeVisible();
-    const txt = (await btn.textContent() || '').trim();
-    expect(txt.length).toBeGreaterThan(3);
+  test('TC-A02 · Search button and search box have accessible names', async ({ page }) => {
+    await expect(page.getByRole('button', { name: /search your city/i })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Search location' })).toBeVisible();
   });
 
   // ── TC-A03 ──────────────────────────────────────────────────────────────────
@@ -365,34 +251,31 @@ test.describe('Performance — TC-P01 to TC-P03', () => {
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// Mobile Viewport  (TC-M01 – TC-M05)
+// Mobile Viewport  (TC-M01 – TC-M06)
 // ═══════════════════════════════════════════════════════════════════════════════
-test.describe('Mobile Viewport — TC-M01 to TC-M05', () => {
-  // ── TC-M01 ──────────────────────────────────────────────────────────────────
-  test('TC-M01 · Portrait 390×844 — no horizontal overflow', async ({ browser }) => {
-    const ctx  = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const page = await ctx.newPage();
+test.describe('Mobile Viewport — TC-M01 to TC-M06', () => {
+  // Elements (other than those in `ignore`) that stick out past the right edge.
+  const overflowing = (page, ignore = '') => page.evaluate(skip =>
+    [...document.querySelectorAll('main *')]
+      .filter(el => !(skip && el.closest(skip)))
+      .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.left < innerWidth && r.right > innerWidth + 1; })
+      .map(el => el.tagName + '#' + el.id + '.' + el.getAttribute('class')), ignore);
+
+  test('TC-M01 · Portrait 390×844 — content fits the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    expect(overflow).toBe(false);
-
-    await expect(page.getByText(/take me somewhere useless/i).first()).toBeVisible();
-    await ctx.close();
+    await expect(searchCta(page)).toBeVisible();
+    // #irDetect ("My city") is a known site bug, tracked by TC-M06.
+    expect(await overflowing(page, '#irDetect')).toEqual([]);
   });
 
-  // ── TC-M02 ──────────────────────────────────────────────────────────────────
-  test('TC-M02 · CTA touch target ≥ 44×44 px on 390px viewport', async ({ browser }) => {
-    const ctx  = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const page = await ctx.newPage();
+  test('TC-M02 · CTA touch target ≥ 44×44 px on 390px viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-
-    const btn = page.getByText(/take me somewhere useless/i).first();
-    const box = await btn.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box.width).toBeGreaterThanOrEqual(44);
-    expect(box.height).toBeGreaterThanOrEqual(44);
-    await ctx.close();
+    await expect(searchCta(page)).toBeVisible();
+    const box = await searchCta(page).boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(44);
+    expect(box?.height).toBeGreaterThanOrEqual(44);
   });
 
   // ── TC-M03 ──────────────────────────────────────────────────────────────────
@@ -406,27 +289,27 @@ test.describe('Mobile Viewport — TC-M01 to TC-M05', () => {
     expect(metaContent.toLowerCase()).not.toMatch(/maximum-scale\s*=\s*1[^0-9]/);
   });
 
-  // ── TC-M04 ──────────────────────────────────────────────────────────────────
-  test('TC-M04 · Small screen 320px — cards do not overlap header', async ({ browser }) => {
-    const ctx  = await browser.newContext({ viewport: { width: 320, height: 568 } });
-    const page = await ctx.newPage();
+  test('TC-M04 · Small screen 320px — CTA sits below the header', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-    await expect(page.getByText(/take me somewhere useless/i).first()).toBeVisible();
-    // Check the CTA button doesn't render above the viewport top
-    const box = await page.getByText(/take me somewhere useless/i).first().boundingBox();
-    expect(box).not.toBeNull();
-    expect(box.y).toBeGreaterThan(0);
-    await ctx.close();
+    await expect(searchCta(page)).toBeVisible();
+    const header = await page.locator('header.hdr').boundingBox();
+    const cta    = await searchCta(page).boundingBox();
+    expect(cta?.y).toBeGreaterThanOrEqual((header?.y ?? 0) + (header?.height ?? 0));
   });
 
-  // ── TC-M05 ──────────────────────────────────────────────────────────────────
-  test('TC-M05 · Landscape 844×390 — page still usable', async ({ browser }) => {
-    const ctx  = await browser.newContext({ viewport: { width: 844, height: 390 } });
-    const page = await ctx.newPage();
+  test('TC-M05 · Landscape 844×390 — page still usable', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveTitle(/useless web/i);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    expect(overflow).toBe(false);
-    await ctx.close();
+    await expect(page).toHaveTitle(TITLE);
+    expect(await overflowing(page)).toEqual([]);
+  });
+
+  test('TC-M06 · Small screen 320px — "My city" button fits the screen', async ({ page }) => {
+    test.fail(true, 'Known site bug: the button is cut off at 320px. Remove this line once it is fixed.');
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+    const box = await page.locator('#irDetect').boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(320);
   });
 });
