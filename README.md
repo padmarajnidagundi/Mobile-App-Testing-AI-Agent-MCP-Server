@@ -143,7 +143,7 @@ The environment variables used or referenced by this repository are:
 | `MOBILE_USE_ENDPOINT` | Optional cloud-provider override | WebSocket endpoint for mobile-use.com |
 | `TARGET_URL` | Optional | Default target value for external orchestration integrations |
 | `HEALER_MAX_RETRIES` | Optional | Intended retry limit; pass `--retries=<n>` or configure callers explicitly |
-| `DEPLOY_WEBHOOK_URL` | Optional in GitHub Actions | Repository secret used to trigger post-CI deployment |
+| `DEPLOY_WEBHOOK_URL` | Optional in GitHub Actions | Repository secret used to trigger deployment on pushes to main |
 
 Never commit `.env` or real credentials.
 
@@ -463,18 +463,10 @@ Use this in an MCP-capable client configuration file:
 }
 ```
 
-### 11. CI/CD pipeline (GitHub Actions)
-This repository now includes a CI/CD workflow at .github/workflows/ci-cd.yml.
+### 11. Deployment workflow (GitHub Actions)
+The deployment workflow is at .github/workflows/ci-cd.yml. It does not run any tests, so run `npm run test:web` locally before merging.
 
-CI behavior:
-- Runs on pushes to main and pull requests targeting main.
-- Installs dependencies with npm ci.
-- Installs Playwright Chromium.
-- Executes the web suite with npm run test:web.
-- Uploads Playwright report artifacts when available.
-
-CD behavior:
-- Runs after CI on pushes to main.
+- Runs on pushes to main.
 - Triggers deployment only if DEPLOY_WEBHOOK_URL is configured as a repository secret.
 - Safely skips deployment when the secret is not set.
 
