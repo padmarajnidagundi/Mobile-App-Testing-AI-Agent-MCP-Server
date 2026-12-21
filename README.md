@@ -4,6 +4,8 @@
 
 Mobile testing, mobile automation, mobile QA, and mobile test automation framework powered by AI agents and MCP tooling.
 
+![Animation: an MCP client calls run_orchestrator, the Planner writes a test plan, the Generator turns it into tests, and the Healer patches a failing test and re-runs it until it passes](docs/how-it-works.svg)
+
 ## Project Overview: Mobile Testing, Mobile Automation, and Mobile QA
 This repository provides an AI-powered framework for mobile testing and mobile test automation (plus web validation) using:
 
