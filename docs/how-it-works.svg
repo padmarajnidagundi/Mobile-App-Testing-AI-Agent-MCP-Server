@@ -1,0 +1,152 @@
+<svg fill="#e6edf3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="t d">
+<title id="t">How the Mobile Testing AI Agent works</title>
+<desc id="d">An MCP client calls run_orchestrator. The Planner writes a Markdown test plan, the Generator turns it into tests, and the Healer runs them, patches a failing test and re-runs it until it passes.</desc>
+<style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}
+.m{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace}
+.b{font-weight:700}.h1{font-size:26px;font-weight:700}.h2{font-size:20px;font-weight:700}
+.mut{fill:#9198a1}.cap{font-size:20px}
+.a1{transform-origin:104px 0;animation:a1 16s linear infinite}@keyframes a1{0%,1.88%{transform:scaleX(0)}12.5%,100%{transform:scaleX(1)}}
+.a2{animation:a2 16s linear infinite}@keyframes a2{0%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a3{opacity:0;animation:a3 16s linear infinite}@keyframes a3{0%,13.75%{opacity:0}15%,30.63%{opacity:1}31.88%,100%{opacity:0}}
+.a4{opacity:0;animation:a4 16s linear infinite}@keyframes a4{0%,34.38%{opacity:0}35.63%,50.63%{opacity:1}51.87%,100%{opacity:0}}
+.a5{opacity:0;animation:a5 16s linear infinite}@keyframes a5{0%,54.37%{opacity:0}55.62%,81.25%{opacity:1}82.5%,100%{opacity:0}}
+.a6{animation:a6 16s linear infinite}@keyframes a6{0%,15.63%{opacity:0}17.5%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a7{animation:a7 16s linear infinite}@keyframes a7{0%,18.44%{opacity:0}20.31%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a8{animation:a8 16s linear infinite}@keyframes a8{0%,21.25%{opacity:0}23.13%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a9{animation:a9 16s linear infinite}@keyframes a9{0%,24.06%{opacity:0}25.94%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a10{animation:a10 16s linear infinite}@keyframes a10{0%,28.13%{opacity:0}30%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a11{animation:a11 16s linear infinite}@keyframes a11{0%,36.25%{opacity:0}38.13%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a12{animation:a12 16s linear infinite}@keyframes a12{0%,39.06%{opacity:0}40.94%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a13{animation:a13 16s linear infinite}@keyframes a13{0%,41.88%{opacity:0}43.75%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a14{animation:a14 16s linear infinite}@keyframes a14{0%,44.69%{opacity:0}46.56%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a15{animation:a15 16s linear infinite}@keyframes a15{0%,48.75%{opacity:0}50.63%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a16{animation:a16 16s linear infinite}@keyframes a16{0%,56.25%{opacity:0}58.13%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a17{opacity:0;animation:a17 16s linear infinite}@keyframes a17{0%,58.75%{opacity:0}60%,73.75%{opacity:1}75%,100%{opacity:0}}
+.a18{animation:a18 16s linear infinite}@keyframes a18{0%,75%{opacity:0}76.88%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a19{animation:a19 16s linear infinite}@keyframes a19{0%,61.25%{opacity:0}63.13%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a20{opacity:0;animation:a20 16s linear infinite}@keyframes a20{0%,65%{opacity:0}66.25%,76.88%{opacity:1}78.13%,100%{opacity:0}}
+.a21{animation:a21 16s linear infinite}@keyframes a21{0%,78.13%{opacity:0}80%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a22{animation:a22 16s linear infinite}@keyframes a22{0%,80%{opacity:0}81.88%,95%{opacity:1}98.13%,100%{opacity:0}}
+.a23{opacity:0;animation:a23 16s linear infinite}@keyframes a23{0%,29.38%{opacity:0;transform:translateX(0)}30.63%{opacity:1;transform:translateX(0)}33.75%{opacity:1;transform:translateX(72px)}35%,100%{opacity:0;transform:translateX(72px)}}
+.a24{opacity:0;animation:a24 16s linear infinite}@keyframes a24{0%,49.38%{opacity:0;transform:translateX(0)}50.63%{opacity:1;transform:translateX(0)}53.75%{opacity:1;transform:translateX(72px)}55%,100%{opacity:0;transform:translateX(72px)}}
+.a25{opacity:0;animation:a25 16s linear infinite}@keyframes a25{0%,1.25%{opacity:0}2.5%,13.13%{opacity:1}14.38%,100%{opacity:0}}
+.a26{opacity:0;animation:a26 16s linear infinite}@keyframes a26{0%,15%{opacity:0}16.25%,32.5%{opacity:1}33.75%,100%{opacity:0}}
+.a27{opacity:0;animation:a27 16s linear infinite}@keyframes a27{0%,34.38%{opacity:0}35.63%,52.5%{opacity:1}53.75%,100%{opacity:0}}
+.a28{opacity:0;animation:a28 16s linear infinite}@keyframes a28{0%,54.37%{opacity:0}55.62%,63.75%{opacity:1}65%,100%{opacity:0}}
+.a29{opacity:0;animation:a29 16s linear infinite}@keyframes a29{0%,65.63%{opacity:0}66.88%,77.5%{opacity:1}78.75%,100%{opacity:0}}
+.a30{animation:a30 16s linear infinite}@keyframes a30{0%,80%{opacity:0}81.88%,95%{opacity:1}98.13%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="999" height="479" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="40" y="52" class="h1" >Mobile Testing AI Agent</text>
+<text x="960" y="52" class="mut" text-anchor="end">Android · iOS · Web</text>
+<rect x="40" y="76" width="920" height="52" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="60" y="108" class="m b" fill="#d29922">MCP</text>
+<clipPath id="c">
+<rect class="a1" x="104" y="80" width="840" height="44"/>
+</clipPath>
+<g class="a2">
+<g clip-path="url(#c)">
+<text x="106" y="108" class="m" >run_orchestrator  platform: android  url: https://uselessweb.org/</text>
+</g>
+</g>
+<rect x="40" y="160" width="272" height="246" rx="10" fill="#161b22" stroke="#30363d"/>
+<rect class="a3" x="40" y="160" width="272" height="246" rx="10" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+<text x="60" y="196" class="h2" fill="#58a6ff">1  Planner</text>
+<text x="60" y="220" class="mut" >explores the target</text>
+<path d="M60 236h232" stroke="#30363d"/>
+<rect x="364" y="160" width="272" height="246" rx="10" fill="#161b22" stroke="#30363d"/>
+<rect class="a4" x="364" y="160" width="272" height="246" rx="10" fill="none" stroke="#bc8cff" stroke-width="2.5"/>
+<text x="384" y="196" class="h2" fill="#bc8cff">2  Generator</text>
+<text x="384" y="220" class="mut" >writes the tests</text>
+<path d="M384 236h232" stroke="#30363d"/>
+<rect x="688" y="160" width="272" height="246" rx="10" fill="#161b22" stroke="#30363d"/>
+<rect class="a5" x="688" y="160" width="272" height="246" rx="10" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+<text x="708" y="196" class="h2" fill="#3fb950">3  Healer</text>
+<text x="708" y="220" class="mut" >runs and repairs</text>
+<path d="M708 236h232" stroke="#30363d"/>
+<path d="M320 283h34m-8-7l8 7l-8 7" fill="none" stroke="#6e7681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 283h34m-8-7l8 7l-8 7" fill="none" stroke="#6e7681" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="a6">
+<text x="60" y="266" class="m b" ># Test Plan</text>
+</g>
+<g class="a7">
+<text x="60" y="296" class="m" >TC-001 Page loads</text>
+</g>
+<g class="a8">
+<text x="60" y="326" class="m" >TC-002 CTA button</text>
+</g>
+<g class="a9">
+<text x="60" y="356" class="m" >TC-003 Navigation</text>
+</g>
+<g class="a10">
+<text x="60" y="384" class="mut" >saved to plans/</text>
+</g>
+<g class="a11">
+<text x="384" y="266" class="m" >test.use({ platform })</text>
+</g>
+<g class="a12">
+<text x="384" y="296" class="m" >test('TC-001', …)</text>
+</g>
+<g class="a13">
+<text x="384" y="326" class="m" >test('TC-002', …)</text>
+</g>
+<g class="a14">
+<text x="384" y="356" class="m" >test('TC-003', …)</text>
+</g>
+<g class="a15">
+<text x="384" y="384" class="mut" >saved to tests/generated/</text>
+</g>
+<g class="a16">
+<path d="M708 261l4 4l8-9" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="732" y="266" class="m" >TC-001 passed</text>
+</g>
+<g class="a17">
+<path d="M709 286l9 9m0-9l-9 9" fill="none" stroke="#f85149" stroke-width="2.5" stroke-linecap="round"/>
+<text x="732" y="296" class="m" >TC-002 failed</text>
+</g>
+<g class="a18">
+<path d="M708 291l4 4l8-9" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="732" y="296" class="m" >TC-002 passed</text>
+</g>
+<g class="a19">
+<path d="M708 321l4 4l8-9" fill="none" stroke="#3fb950" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="732" y="326" class="m" >TC-003 passed</text>
+</g>
+<g class="a20">
+<text x="708" y="356" class="m" fill="#d29922">patching the spec…</text>
+</g>
+<g class="a21">
+<text x="708" y="356" class="m" fill="#3fb950">healed, re-run passed</text>
+</g>
+<g class="a22">
+<text x="708" y="384" class="mut" >saved to reports/</text>
+</g>
+<g class="a23">
+<rect x="290" y="269" width="22" height="28" rx="3" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+<path d="M295 278h12m-12 6h12m-12 6h8" stroke="#58a6ff" stroke-width="2"/>
+</g>
+<g class="a24">
+<rect x="614" y="269" width="22" height="28" rx="3" fill="#0d1117" stroke="#bc8cff" stroke-width="2"/>
+<path d="M619 278h12m-12 6h12m-12 6h8" stroke="#bc8cff" stroke-width="2"/>
+</g>
+<g class="a25">
+<text x="500" y="448" class="cap" text-anchor="middle">An AI client calls one MCP tool</text>
+</g>
+<g class="a26">
+<text x="500" y="448" class="cap" text-anchor="middle">Planner turns the target into a Markdown test plan</text>
+</g>
+<g class="a27">
+<text x="500" y="448" class="cap" text-anchor="middle">Generator turns the plan into runnable tests</text>
+</g>
+<g class="a28">
+<text x="500" y="448" class="cap" text-anchor="middle">Healer runs the tests</text>
+</g>
+<g class="a29">
+<text x="500" y="448" class="cap" text-anchor="middle">When a test fails, Healer patches the spec and runs it again</text>
+</g>
+<g class="a30">
+<text x="500" y="448" class="cap" text-anchor="middle">From a URL to passing mobile tests</text>
+</g>
+</svg>
